@@ -14,7 +14,7 @@ data:
         if ($http_x_api_key != "campus-key") {
           return 401;
         }
-        proxy_pass http://student:5000/;
+        proxy_pass http://api:5000/;
       }
       location / {
         return 404;

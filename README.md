@@ -25,5 +25,5 @@ The script needs an amd64 machine. Wait for `READY FOR EXAM`, then check again a
 bash check_environment.sh
 ```
 
-The API Deployment and Service are not created by the setup: they are part of the exam.
+The setup does not create the API Deployment and Service. The corrected files and the answers to Q1-Q9 are in [REPORT.md](SmartCampus_Preparation/REPORT.md).
 Never commit `.env`.

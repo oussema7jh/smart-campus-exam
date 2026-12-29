@@ -2,18 +2,30 @@ services:
   api:
     image: ticket-service:1.0.0
     ports:
-      - "8000:8000"
+      - "8000:5000"
     environment:
-      DB_HOST: localhost
+      DB_HOST: db
       DB_NAME: campus
       DB_USER: postgres
-      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    restart: on-failure
   db:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: campus
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d campus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  db-data:
