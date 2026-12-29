@@ -1,0 +1,16 @@
+.env
+.env.*
+.git
+__pycache__
+*.pyc
+k8s
+*.zip
+*.docx
+README.md
+*.tar
+*.tar.gz
+*.log
+infrastructure
+setup.sh
+check_environment.sh
+REPORT_TEMPLATE.md

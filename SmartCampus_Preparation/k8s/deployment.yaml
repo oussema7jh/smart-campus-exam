@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: exam
+spec:
+  replicas: "TODO"
+  selector:
+    matchLabels:
+      app: "TODO"
+  template:
+    metadata:
+      labels:
+        app: ticket
+    spec:
+      containers:
+        - name: ticket
+          image: "TODO"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: "TODO"
+          envFrom:
+            - configMapRef:
+                name: api-config
+            - secretRef:
+                name: api-secret
+          # TODO: readiness probe
